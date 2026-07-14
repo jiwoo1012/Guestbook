@@ -1,0 +1,146 @@
+.auth {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+
+    // 바닷속 느낌 그라데이션
+    background: linear-gradient(180deg, #4fc3e8 0%, #1a8fd1 50%, #0d5f9e 100%);
+    position: relative;
+    overflow: hidden;
+
+    // 둥둥 떠다니는 거품 느낌 (가상요소로 원 몇 개)
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.15);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    &::before {
+        width: 120px;
+        height: 120px;
+        top: 15%;
+        left: 10%;
+    }
+
+    &::after {
+        width: 80px;
+        height: 80px;
+        bottom: 20%;
+        right: 12%;
+        animation-delay: 2s;
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.card {
+    width: 100%;
+    max-width: 380px;
+    background-color: #ffe135; // 스폰지밥 노란색
+    border: 4px solid #2c2c2c; // 만화 느낌 두꺼운 테두리
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25); // 카툰 느낌 그림자
+    text-align: center;
+
+    // 스폰지밥 몸통처럼 살짝 구멍 뚫린 느낌(선택사항, 과하면 지워도 됨)
+    background-image:
+        radial-gradient(rgba(255,255,255,0.4) 8%, transparent 9%),
+        radial-gradient(rgba(255,255,255,0.4) 8%, transparent 9%);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+
+    p {
+        font-size: 14px;
+        color: #2c2c2c;
+        margin-bottom: 4px;
+    }
+
+    h1 {
+        font-size: 28px;
+        font-weight: 800;
+        color: #1a6fb0; // 바다 파란색 포인트
+        margin-bottom: 24px;
+        text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+    }
+}
+
+.field {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c2c2c;
+    margin-bottom: 16px;
+
+    input {
+        display: block;
+        width: 100%;
+        margin-top: 6px;
+        padding: 12px 14px;
+        border: 3px solid #2c2c2c;
+        border-radius: 10px;
+        font-size: 14px;
+        background-color: #fff;
+        transition: all 0.2s ease;
+
+        &::placeholder {
+            color: #999;
+            font-weight: 400;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: #1a6fb0;
+            box-shadow: 3px 3px 0 rgba(26, 111, 176, 0.4);
+        }
+    }
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    background-color: #ff6b35; // 집게발 주황색 포인트
+    border: 3px solid #2c2c2c;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
+    transition: all 0.15s ease;
+
+    &:hover {
+        background-color: #ff8555;
+    }
+
+    &:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+    }
+}
+
+.card p:last-child {
+    font-size: 13px;
+    color: #2c2c2c;
+
+    a {
+        color: #1a6fb0;
+        font-weight: 700;
+        margin-left: 4px;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

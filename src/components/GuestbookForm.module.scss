@@ -1,0 +1,197 @@
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+
+.wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    background-color: #98e0ec; 
+}
+
+.card {
+    width: 100%;
+    max-width: 480px;
+    background-color: #ffe135;
+    border: 4px solid #2c2c2c;
+    border-radius: 0;
+    padding: 28px 24px;
+    box-shadow:
+        4px 0 0 0 #2c2c2c,
+        0 4px 0 0 #2c2c2c,
+        4px 4px 0 0 #2c2c2c,
+        8px 8px 0 0 #000;
+}
+
+.title {
+    font-family: 'Mona', cursive;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #1a6fb0;
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.label {
+    display: block;
+    font-family: 'Mona', cursive;
+    font-size: 12px;
+    color: #2c2c2c;
+    margin: 16px 0 8px;
+}
+
+.emojiRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.emojiBtn {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform 0.08s ease;
+
+    &:hover:not(:disabled) {
+        background-color: #ffcd4a;
+        transform: translate(-1px, -1px);
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.field {
+    display: block;
+    font-family: 'Mona', cursive;
+    font-size: 12px;
+    color: #2c2c2c;
+    margin-bottom: 18px;
+
+    input {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+        padding: 12px 10px;
+        border: 3px solid #2c2c2c;
+        border-radius: 0;
+        font-family: 'Mona', cursive;
+        font-size: 12px;
+        background-color: #fff;
+        box-shadow: inset 2px 2px 0 rgba(0, 0, 0, 0.15);
+
+        &::placeholder {
+            color: #bbb;
+            font-size: 11px;
+        }
+
+        &:focus {
+            outline: none;
+            border-color: #ff6b35;
+        }
+
+        &:disabled {
+            background-color: #eee;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.preview {
+    background-color: rgba(255, 255, 255, 0.5);
+    border: 2px dashed #2c2c2c;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+
+    img {
+        width: 64px;
+        image-rendering: pixelated;
+    }
+}
+
+.characterBox {
+    margin-bottom: 20px;
+}
+
+.characterGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.characterBtn {
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    border-radius: 0;
+    padding: 4px;
+    cursor: pointer;
+
+    img {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+        image-rendering: pixelated;
+    }
+
+    &:hover:not(:disabled) {
+        background-color: #d8f3ff;
+    }
+
+    &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+}
+
+.selected {
+    background-color: #ff6b35 !important;
+    box-shadow: 3px 3px 0 0 #000;
+    transform: translate(-2px, -2px);
+}
+
+.notice {
+    font-family: 'Mona', cursive;
+    font-size: 11px;
+    line-height: 1.8;
+    color: #d1481f;
+    background-color: rgba(255, 255, 255, 0.6);
+    border: 2px dashed #d1481f;
+    padding: 10px;
+    margin: 16px 0;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff6b35;
+    border: 3px solid #2c2c2c;
+    border-radius: 0;
+    font-family: 'Mona', cursive;
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 0 #000;
+    transition: all 0.08s ease;
+
+    &:hover:not(:disabled) {
+        background-color: #ff8555;
+    }
+
+    &:active:not(:disabled) {
+        transform: translate(5px, 5px);
+        box-shadow: none;
+    }
+
+    &:disabled {
+        background-color: #999;
+        cursor: not-allowed;
+        box-shadow: none;
+    }
+}
