@@ -1,26 +1,49 @@
 // src/pages/PatrickGame/PatrickGame.jsx
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import styles from './PatrickGame.module.scss';
 import FOOD_ITEMS from '../components/FoodData';
+import useAuthStore from '../store/useAuthStore'; // [추가] 로그인 상태 가져오기
 
 const PatrickGame = () => {
+  const user = useAuthStore((state) => state.user); // [추가] 로그인한 유저 정보
+  const navigate = useNavigate();
+
   // --- 게임 상태 관리 ---
-  const [gameStage, setGameStage] = useState('ready'); // ready, playing, gameOver
+  const [gameStage, setGameStage] = useState('ready'); 
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(30); 
   const [foods, setFoods] = useState([]); 
   const [isEating, setIsEating] = useState(false);
-  const [patrickX, setPatrickX] = useState(40); // 뚱이 X 좌표 (%)
-
-  // [추가] 일시 정지 상태 관리 (true면 일시 정지)
+  const [patrickX, setPatrickX] = useState(40); 
   const [isPaused, setIsPaused] = useState(false); 
+
+  // [추가] 최고 점수 상태 관리
+  const [highScore, setHighScore] = useState(0);
 
   const gameAreaRef = useRef(null);
 
+  // --- [추가] 로그인 여부 및 최고 점수 불러오기 ---
+  useEffect(() => {
+    // 1. 로그인하지 않은 경우 로그인 페이지로 리다이렉트
+    if (!user) {
+      alert('뚱이 게임은 로그인한 사람만 이용할 수 있어요! 뚱이 보러 로그인하러 가볼까요? 🐠');
+      navigate('/login');
+      return;
+    }
+
+    // 2. 로그인된 사용자(이메일 기준)의 최고 점수를 로컬 스토리지에서 로드
+    const savedHighScore = localStorage.getItem(`highScore_${user.email}`);
+    if (savedHighScore) {
+      setHighScore(parseInt(savedHighScore, 10));
+    } else {
+      setHighScore(0); // 기록이 없으면 0점부터 시작
+    }
+  }, [user, navigate]);
+
   // --- 1. 게임 타이머 (30초 제한 시간) ---
   useEffect(() => {
-    // [수정] 게임 중이면서 + 일시 정지 상태가 아닐 때만 타이머가 작동합니다.
     if (gameStage !== 'playing' || isPaused) return;
 
     const timerInterval = setInterval(() => {
@@ -37,16 +60,26 @@ const PatrickGame = () => {
     return () => clearInterval(timerInterval);
   }, [gameStage, isPaused]);
 
-  // --- 2. 키보드 조작 이벤트 (좌우 방향키) ---
+  // --- 2. 게임 오버 시 최고 점수 갱신 및 저장 ---
   useEffect(() => {
-    // [수정] 일시 정지 상태일 때는 키보드 조작을 막습니다.
+    if (gameStage === 'gameOver' && user) {
+      // 현재 점수가 기존 최고 점수보다 높으면 저장 및 상태 갱신
+      if (score > highScore) {
+        setHighScore(score);
+        localStorage.setItem(`highScore_${user.email}`, score.toString());
+      }
+    }
+  }, [gameStage, score, highScore, user]);
+
+  // --- 3. 키보드 조작 이벤트 ---
+  useEffect(() => {
     if (gameStage !== 'playing' || isPaused) return;
 
     const handleKeyDown = (e) => {
       if (e.key === 'ArrowLeft') {
-        setPatrickX((prev) => Math.max(0, prev - 6));
+        setPatrickX((prev) => Math.max(0, prev - 7)); 
       } else if (e.key === 'ArrowRight') {
-        setPatrickX((prev) => Math.min(80, prev + 6)); 
+        setPatrickX((prev) => Math.min(80, prev + 7)); 
       }
     };
 
@@ -54,9 +87,8 @@ const PatrickGame = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [gameStage, isPaused]);
 
-  // --- 3. 마우스 움직임으로 뚱이 조작 ---
+  // --- 4. 마우스 조작 ---
   const handleMouseMove = (e) => {
-    // [수정] 일시 정지 상태일 때는 마우스 조작을 막습니다.
     if (gameStage !== 'playing' || isPaused || !gameAreaRef.current) return;
     
     const rect = gameAreaRef.current.getBoundingClientRect();
@@ -68,12 +100,10 @@ const PatrickGame = () => {
     setPatrickX(percentX);
   };
 
-  // --- 4. 낙하 및 물리 충돌 판정 엔진 ---
+  // --- 5. 무한 폭포식 낙하 & 정밀 충돌 판정 ENGINE ---
   useEffect(() => {
-    // [수정] 일시 정지 상태일 때는 음식 낙하와 생성을 모두 멈춥니다.
     if (gameStage !== 'playing' || isPaused) return;
 
-    // 30ms 마다 프레임 업데이트
     const gameLoop = setInterval(() => {
       setFoods((prevFoods) => {
         const updatedFoods = [];
@@ -83,7 +113,7 @@ const PatrickGame = () => {
 
           if (nextY > 100) continue;
 
-          if (nextY > 75 && nextY < 90) {
+          if (nextY > 75 && nextY < 92) {
             const foodWidth = 8; 
             const patrickWidth = 18; 
 
@@ -95,7 +125,7 @@ const PatrickGame = () => {
             if (isHit) {
               setScore((prev) => prev + food.score);
               setIsEating(true);
-              setTimeout(() => setIsEating(false), 500); 
+              const timer = setTimeout(() => setIsEating(false), 300); 
               continue; 
             }
           }
@@ -105,9 +135,9 @@ const PatrickGame = () => {
 
         return updatedFoods;
       });
-    }, 30);
+    }, 16); 
 
-    // 1.2초마다 음식 스폰
+    // 무한 스폰 루프
     const spawnLoop = setInterval(() => {
       const randomFoodItem = FOOD_ITEMS[Math.floor(Math.random() * FOOD_ITEMS.length)];
       const randomX = Math.random() * 90; 
@@ -116,12 +146,12 @@ const PatrickGame = () => {
         ...randomFoodItem,
         instanceId: Date.now() + Math.random(),
         x: randomX,
-        y: -5, 
-        speed: 1.5 + Math.random() * 2.5, 
+        y: -10, 
+        speed: 1.0 + Math.random() * 1.5, 
       };
 
       setFoods((prev) => [...prev, newFood]);
-    }, 1200);
+    }, 200); 
 
     return () => {
       clearInterval(gameLoop);
@@ -130,30 +160,39 @@ const PatrickGame = () => {
   }, [gameStage, isPaused, patrickX]); 
 
 
-  // --- 5. 게임 제어 함수 ---
   const startGame = () => {
     setScore(0);
     setTimeLeft(30);
     setFoods([]);
     setPatrickX(40);
-    setIsPaused(false); // [추가] 시작 시 일시 정지 해제
+    setIsPaused(false); 
     setGameStage('playing');
   };
 
-  // [추가] 일시 정지 토글 함수
   const togglePause = () => {
     setIsPaused((prev) => !prev);
   };
+
+  // 비로그인 상태일 때는 렌더링하지 않고 리다이렉트 처리 대기
+  if (!user) return null;
+
+  // 닉네임처럼 보여줄 이메일 아이디 추출 (ex: spongbob@gmail.com -> spongbob)
+  const userNickname = user.email.split('@')[0];
 
   return (
     <section className={styles.page}>
       <div className={styles.gameHeader}>
         <h1 className={styles.title}>Food Catch</h1>
+        
+        {/* [추가] 닉네임과 최고 점수 영역 */}
+        <div className={styles.highScoreBoard}>
+          🏆 {userNickname}님의 최고 점수: <span className={styles.goldText}>{highScore}</span>점
+        </div>
+
         <div className={styles.stats}>
-          <span className={styles.score}>점수: {score}</span>
+          <span className={styles.score}>현재 점수: {score}</span>
           <span className={styles.timer}>남은 시간: {timeLeft}s</span>
           
-          {/* [추가] 게임 플레이 중일 때만 노출되는 일시 정지 버튼 */}
           {gameStage === 'playing' && (
             <button className={styles.pauseBtn} onClick={togglePause}>
               {isPaused ? '계속하기 ▶' : '일시정지 ⏸'}
@@ -162,13 +201,11 @@ const PatrickGame = () => {
         </div>
       </div>
 
-      {/* 게임 화면 영역 */}
       <div 
         ref={gameAreaRef} 
         className={styles.gameArea}
         onMouseMove={handleMouseMove}
       >
-        {/* 바닥에서 좌우로 미끄러지는 뚱이 */}
         <div 
           className={styles.patrickCharacter}
           style={{ left: `${patrickX}%` }} 
@@ -187,7 +224,6 @@ const PatrickGame = () => {
           )}
         </div>
 
-        {/* 하늘에서 떨어지는 음식들 */}
         {foods.map((food) => (
           <div
             key={food.instanceId}
@@ -201,7 +237,6 @@ const PatrickGame = () => {
           </div>
         ))}
 
-        {/* [추가] 일시 정지 전용 화면 오버레이 */}
         {gameStage === 'playing' && isPaused && (
           <div className={styles.overlay}>
             <div className={styles.messageBox}>
@@ -212,7 +247,6 @@ const PatrickGame = () => {
           </div>
         )}
 
-        {/* 게임 상태 오버레이 (대기/게임오버) */}
         {(gameStage === 'ready' || gameStage === 'gameOver') && (
           <div className={styles.overlay}>
             {gameStage === 'ready' && (
@@ -226,6 +260,12 @@ const PatrickGame = () => {
             {gameStage === 'gameOver' && (
               <div className={styles.messageBox}>
                 <h2>게임 종료!</h2>
+                
+                {/* [최고 기록 달성 알림 조건식 추가] */}
+                {score >= highScore && score > 0 ? (
+                  <h3 className={styles.newRecord}>🎉 신기록 달성! 🎉</h3>
+                ) : null}
+
                 <p className={styles.finalScore}>최종 점수: <span>{score}</span>점</p>
                 {score > 100 ? (
                   <p className={styles.comment}>뚱이가 아주 배불러해요! 따하하!</p>
