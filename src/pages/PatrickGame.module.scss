@@ -1,0 +1,277 @@
+// src/pages/PatrickGame/PatrickGame.module.scss
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&family=Single+Day&display=swap');
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  // 게임 배경색 (바닷속 느낌)
+  // 1. 배경 기본 컬러 설정 (이미지가 로딩되기 전에 보일 파란 바다색)
+  background-color: #98e0ec; 
+  
+  // 2. [가장 중요] public 폴더 기준 이미지 경로 지정 (앞에 public을 쓰지 않고 바로 /img로 시작합니다)
+  background-image: url('/img/FoodCatch.png'); 
+  
+  // 3. 배경 이미지 스타일 세팅 (화면에 꽉 차고 스크롤해도 고정되도록)
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  position: relative;
+  overflow: hidden;
+  font-family: 'Jua', sans-serif;
+}
+
+.gameHeader {
+  max-width: 800px;
+  margin: 80px auto 20px;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 15px 25px;
+  border-radius: 15px;
+  border: 3px solid #2c2c2c;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.title {
+  font-family: 'Bagel Fat One', system-ui;
+  font-size: 48px;
+  color: #ffe135; // 노란색
+  text-shadow:
+    3px 3px 0 #2c2c2c,
+    -1px -1px 0 #2c2c2c,
+    1px -1px 0 #2c2c2c,
+    -1px 1px 0 #2c2c2c;
+  margin: 0 0 15px 0;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  align-items: center; // 세로 정렬 맞추기
+  gap: 30px;
+  font-size: 20px;
+  color: #2c2c2c;
+
+  .score {
+    font-weight: bold;
+    color: #1a3f5c;
+  }
+  
+  .timer {
+    color: #ff6b35; 
+  }
+
+  // [추가] 일시정지 버튼 스타일
+  .pauseBtn {
+    font-family: 'Jua', sans-serif;
+    font-size: 16px;
+    background-color: #ffe135; // 뚱이 테마색(노란색)
+    color: #2c2c2c;
+    border: 2px solid #2c2c2c;
+    border-radius: 8px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+
+    &:hover {
+      background-color: #ffd60a;
+      transform: scale(1.05);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+// ==========================================
+// 게임 화면 영역
+// ==========================================
+.gameArea {
+  width: 100%;
+  max-width: 1100px;
+  height: 60vh; 
+  min-height: 400px;
+  margin: 0 auto 30px auto;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 4px solid #2c2c2c;
+  border-radius: 20px;
+  
+  // [가장 중요!] absolute 요소들의 기준점이 됩니다. 이게 없으면 음식이 화면 밖으로 탈출합니다.
+  position: relative; 
+  
+  overflow: hidden; // 영역 밖(하늘 위 대기 중인 Y = -5%)의 음식을 숨겨줍니다.
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+// 뚱이 캐릭터 (bottom과 transition, width 세팅)
+.patrickCharacter {
+  position: absolute;
+  bottom: 10px; // 바닥에 세우기
+  width: 150px; // 이전보다 약간 슬림하게 조절하여 피하기/먹기 난이도 최적화
+  z-index: 5;
+  transition: left 0.1s ease-out; // 움직임이 순간이동하지 않고 부드럽게 미끄러지도록!
+
+  img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.1s ease;
+  }
+
+  .happy {
+    animation: munchMunch 0.15s ease infinite; // 먹을 때 더 빠른 속도로 와구와구 씹기
+  }
+}
+
+// 음식 아이템 (더 이상 drag가 불필요하므로 깔끔하게 처리)
+.foodItem {
+  // [가장 중요!] relative인 gameArea를 기준으로 좌표를 잡고 움직이게 만듭니다.
+  position: absolute; 
+  
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none; 
+  
+  // top과 left가 바뀔 때 부드럽게 움직이도록 보간합니다.
+  transition: top 0.03s linear; 
+
+  img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+// ==========================================
+// 게임 상태 오버레이
+// ==========================================
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.messageBox {
+  background-color: #f5f1e6; // 주민 명단과 같은 색
+  border: 4px solid #2c2c2c;
+  border-radius: 20px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  h2 {
+    font-family: 'Mona12', sans-serif;
+    font-size: 36px;
+    color: #ffe135;
+    text-shadow: 2px 2px 0 #2c2c2c;
+    margin: 0 0 20px 0;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #2c2c2c;
+    margin: 0 0 15px 0;
+  }
+  
+  .tip {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+  }
+
+  .finalScore {
+    font-size: 24px;
+    span {
+      font-weight: bold;
+      color: #ff6b35;
+      font-size: 32px;
+    }
+  }
+  
+  .comment {
+      font-family: 'Single Day', cursive; // 유머러스한 느낌
+      font-size: 18px;
+      color: #1a3f5c;
+      margin-bottom: 30px;
+  }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.startBtn {
+  font-family: 'Jua', sans-serif;
+  font-size: 24px;
+  color: #fff;
+  background-color: #ff6b35; // 주황색
+  border: 3px solid #2c2c2c;
+  border-radius: 12px;
+  padding: 10px 30px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+
+  &:hover {
+    background-color: #e65a2b;
+    transform: translateY(-2px);
+  }
+  
+  &:active {
+      transform: translateY(1px);
+      box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+  }
+}
+
+// ==========================================
+// 반응형 디자인
+// ==========================================
+@media (max-width: 768px) {
+  .title {
+    font-size: 36px;
+  }
+  
+  .stats {
+    font-size: 16px;
+    gap: 15px;
+  }
+
+  .patrickCharacter {
+    width: 150px;
+    right: 20px;
+  }
+  
+  .foodItem {
+      width: 50px;
+      height: 50px;
+  }
+  
+  .messageBox {
+      padding: 30px;
+      h2 { font-size: 28px; }
+      p { font-size: 16px; }
+  }
+}

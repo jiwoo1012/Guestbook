@@ -25,28 +25,35 @@ const Header = () => {
           <NavLink to='/' className={({ isActive }) => (isActive ? styles.active : '')}>
             Bikini Bottom
           </NavLink>
+          <NavLink to='/about' className={({isActive}) => isActive ? styles.active : ''}>
+              UNDER THE SEA
+          </NavLink>
           <NavLink to='/guestbook' className={({ isActive }) => (isActive ? styles.active : '')}>
             Memories
           </NavLink>
-          <NavLink to='/about' className={({isActive}) => isActive ? styles.active : ''}>
-              UNDER THE SEA
+          <NavLink to='/patrick-game' className={({isActive}) => isActive ? styles.active : ''}>
+              Food Catch
           </NavLink>
         </nav>
         <div className={styles.auth}>
           {user ? (
-            <>
-              <span className={styles.login}>{user.displayName || user.email}</span>
-              <button type='button' className={styles.signup} onClick={handleLogout}>
-                로그아웃
+            /* [로그인 후] 이미지 버튼이 왼쪽, 이메일이 오른쪽에 나란히 오도록 배치 */
+            <div className={styles.userProfile} onClick={handleLogout} title="클릭 시 로그아웃">
+              <button type='button' className={styles.imageBtn}>
+                <img src="/img/login-23.png" alt="로그아웃" />
               </button>
-            </>
+              <span className={styles.userEmail}>
+                {user.email}
+              </span>
+            </div>
           ) : (
+            /* [로그인 전] 로그인 버튼과 회원가입 버튼 */
             <>
-              <Link to='/login' className={styles.login}>
-                로그인
+              <Link to='/login' className={styles.imageBtn} title="로그인">
+                <img src="/img/login-22.png" alt="로그인" />
               </Link>
-              <Link to='/signup' className={styles.signup}>
-                회원 가입
+              <Link to='/signup' className={styles.imageBtn} title="회원가입">
+                <img src="/img/signup.png" alt="회원가입" />
               </Link>
             </>
           )}

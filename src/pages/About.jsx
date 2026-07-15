@@ -134,7 +134,9 @@ const About = () => {
                 <p className={styles.guideText}>
                   회원가입하고
                   <br />
-                  비키니시티 주민이 되어보세요.
+                  비키니시티 주민이
+                  <br/>
+                  되어보세요.
                 </p>
               </div>
               <div className={styles.guideCard}>
