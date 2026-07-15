@@ -15,24 +15,38 @@ import CursorFollower from './components/CursorFollower'
 const AppContent = () => {
   const location = useLocation();
 
-  // [추가] 주소에 따라 사이트 전체의 스크롤을 실시간 제어하는 엔진
   useEffect(() => {
-    // 현재 접속한 주소가 '/about' (UNDER THE SEA) 인지 확인합니다.
     const isAboutPage = location.pathname === '/about';
+    const isGuestbookPage = location.pathname === '/guestbook';
+    
+    // 모바일 화면 너비 기준 (576px 이하)
+    const isMobile = window.innerWidth <= 576;
 
-    if (isAboutPage) {
-      // 1. 'about' 페이지일 때는 스크롤 정상 허용!
+    // 1. 'about' 페이지이거나, 모바일 환경에서의 'guestbook' 페이지일 때는 스크롤 정상 허용!
+    if (isAboutPage || (isGuestbookPage && isMobile)) {
       document.body.style.overflow = 'unset';
     } else {
-      // 2. 그 외 모든 페이지는 스크롤바를 없애고 고정시킵니다.
+      // 2. 그 외의 상황(PC 버전 guestbook, 홈, 로그인, 게임 등)은 화면에 맞게 스크롤 봉쇄!
       document.body.style.overflow = 'hidden';
     }
 
-    // 컴포넌트 언마운트 시 안전하게 원상복구
+    // 모바일에서 창 크기 조절(화면 회전 등) 시에도 실시간 대응할 수 있도록 이벤트 리스너가 필요하다면 추가해 주면 좋습니다.
+    const handleResize = () => {
+      const currentMobile = window.innerWidth <= 576;
+      if (isAboutPage || (isGuestbookPage && currentMobile)) {
+        document.body.style.overflow = 'unset';
+      } else {
+        document.body.style.overflow = 'hidden';
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+
     return () => {
       document.body.style.overflow = 'unset';
+      window.removeEventListener('resize', handleResize);
     };
-  }, [location.pathname]); // 주소(경로)가 바뀔 때마다 이 효과가 실시간으로 실행됩니다.
+  }, [location.pathname]); // 주소가 바뀔 때마다 실행
 
   return (
     <div>

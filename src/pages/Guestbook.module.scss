@@ -1,22 +1,27 @@
 @import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap');
 
+// [수정] 기본 상태 (모바일 우선): 모바일에서는 화면이 넘칠 때 자연스럽게 세로 스크롤이 되도록 유도
 .page {
     position: relative;
+    width: 100%;
     min-height: 100vh;
-    padding-top: 90px;
+    padding-top: 110px; // 상단 헤더 영역 확보
     padding-bottom: 60px;
-    overflow: hidden;
+    box-sizing: border-box;
+    overflow-y: auto; // 모바일 스크롤 강제 활성화
+    -webkit-overflow-scrolling: touch; // 아이폰 등 모바일 환경에서 부드러운 스크롤 제공
 }
 
 .bgVideo {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
     z-index: -2;
+    pointer-events: none; // [추가] 비디오 레이어가 마우스/터치 이벤트를 방해하여 스크롤이 막히는 것을 방지!
 }
 
 .page::before {
@@ -24,10 +29,11 @@
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     background: rgba(0, 0, 0, 0.15);
     z-index: -1;
+    pointer-events: none; // [추가] 딤(Dim) 레이어도 스크롤/터치 이벤트를 무시하도록 설정
 }
 
 .hero {
@@ -37,7 +43,7 @@
 
 .heroTitle {
     font-family: 'Mona12', sans-serif;
-    font-size: 53px; // 페이지 전체 타이틀이었을 때보다 살짝 축소
+    font-size: 53px; 
     color: #ffe135;
     text-shadow:
         2px 2px 0 #2c2c2c,
@@ -62,6 +68,8 @@
     display: flex;
     align-items: flex-start;
     gap: 24px;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .formColumn {
@@ -116,18 +124,17 @@
     }
 }
 
-// 새로 추가: postList + pagination을 감싸는 실제 컨테이너
 .listBody {
     display: flex;
     flex-direction: column;
-    flex: 1; // listCard의 남은 공간을 다 차지
+    flex: 1; 
 }
 
 .postList {
     display: flex;
     flex-direction: column;
     gap: 16px;
-    flex: 1; // listBody 안에서 남는 공간을 postList가 차지 (pagination을 아래로 밀어냄)
+    flex: 1; 
 }
 
 .listHeader {
@@ -166,13 +173,6 @@
     padding: 10px 14px;
     text-align: center;
     margin: 12px 0;
-}
-
-.postList {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    flex: 1;
 }
 
 // 면허증 카드
@@ -407,7 +407,7 @@
     justify-content: center;
     align-items: center;
     gap: 10px;
-    margin-top: 20px; // auto 대신 고정값으로도 무방
+    margin-top: 20px; 
     padding-top: 20px;
 }
 
@@ -416,7 +416,7 @@
     font-size: 13px;
     background-color: rgba(255, 205, 74, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.6);
-    border-radius: 50%; // 동그랗게, 방울처럼
+    border-radius: 50%; 
     width: 28px;
     height: 28px;
     color: #fff;
@@ -429,7 +429,7 @@
     &:hover:not(:disabled) {
         background-color: #ff6b35;
         color: #fff;
-        box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2); // 물결처럼 퍼지는 느낌
+        box-shadow: 0 0 0 4px rgba(255, 107, 53, 0.2); 
         transform: scale(1.15);
     }
 
@@ -467,8 +467,19 @@
     text-decoration: underline;
 }
 
+// ==========================================================================
+// [통합 및 수정] 미디어 쿼리 최하단 배치 (PC 고정 및 모바일 스크롤 완벽 분리)
+// ==========================================================================
 @media (max-width: 900px) {
     .content {
         flex-direction: column;
+    }
+}
+
+// 모바일은 원래 스크롤이 되므로, 577px 이상의 PC 환경일 때만 스크롤을 완전히 봉쇄합니다!
+@media (min-width: 577px) {
+    .page {
+        height: 100vh;
+        overflow: hidden !important; // PC에선 고정이므로 스크롤을 막습니다.
     }
 }

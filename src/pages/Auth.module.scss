@@ -2,15 +2,17 @@
 @import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
 @import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&display=swap');
 
+// src/pages/Auth.module.scss 내부의 .auth 클래스 수정
+
 .auth {
   min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 40px 20px;
+  // [중요] 상단 고정 헤더(110px)와 겹쳐서 메뉴를 누를 수 없게 되는 현상을 확실히 막아주기 위해 패딩 확보
+  padding: 130px 20px 40px 20px; 
   box-sizing: border-box;
 
-  // 배경 이미지 설정
   background-image: url('/img/loginBG.png'); 
   background-size: cover;
   background-position: center;
@@ -18,6 +20,9 @@
   position: relative;
   overflow: hidden;
   font-family: 'Jua', sans-serif;
+  
+  // [가장 중요] 헤더 레이어(9999) 아래에 얌전히 깔리도록 레이어 레벨 낮춤
+  z-index: 10; 
 }
 
 // 둥실둥실 떠오르는 비눗방울 배경 데코 (디자인에 맞게 더 투명하고 영롱하게 다듬음)
