@@ -28,6 +28,9 @@ const Header = () => {
           <NavLink to='/guestbook' className={({ isActive }) => (isActive ? styles.active : '')}>
             Memories
           </NavLink>
+          <NavLink to='/about' className={({isActive}) => isActive ? styles.active : ''}>
+              UNDER THE SEA
+          </NavLink>
         </nav>
         <div className={styles.auth}>
           {user ? (

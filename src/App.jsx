@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Guestbook from './pages/Guestbook'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
+import About from './pages/About'
 import Header from './components/Header'
 import useAuthStore from './store/useAuthStore'
 
@@ -23,6 +24,7 @@ const App = () => {
         <Route path='/login' element={<Login />} />
         <Route path='/signup' element={<Signup />} />
         <Route path='/guestbook' element={<Guestbook />} />
+        <Route path='/about' element={<About />} />
         {/* 만들지 않은 주소 접근을 할 때, HOME으로 이동시킴 */}
         <Route path='*' element={<Navigate to='/' replace />} />
         {/* *: 주소가 없을 때 어디어디로 가라~ 라는 뜻, replace:엉터리 주소를 지워주는 거 */}

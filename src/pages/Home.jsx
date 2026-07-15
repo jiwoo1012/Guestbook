@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import styles from './Home.module.scss'
 
 const videos=[
@@ -14,6 +15,9 @@ const Home = () => {
     // 현재 보여줄 영상 객체
     // 만약 사용하지 않는다면 src={activeVideo.src} 대신 videos[activeIndex].src
     const activeVideo=videos[activeIndex]
+
+    // 페이지 이동을 위한 navigate 함수
+    const navigate = useNavigate()
 
     //4초마다 다음 영상으로 전환
     useEffect(()=>{
@@ -47,14 +51,19 @@ const Home = () => {
             <h2>{activeVideo.title}</h2>
         </div>
 
-        {/* 동영상을 알려주는 점(dot) */}
+        {/* 클릭하면 방명록 쓰는 페이지로 이동하는 비눗방울 */}
+        <button
+            className={styles.bubble}
+            onClick={()=>navigate('/guestbook')}
+            aria-label="방명록으로 이동"
+        >
+            <img src="/img/moveICON.png" alt="" className={styles.bubbleImg} />
+            <span className={styles.bubbleText}>방명록<br/>쓰기</span>
+        </button>
+
         <div className={styles.dots}>
-            {/* 자바스크립트이기 때문에 {중괄호} 필요
-                map을 forEach처럼 사용함 */}
             {videos.map((item, index)=>{
                 return(
-                    // 내가 갖고 있는 0번째가 activeIndex와 같습니까?
-                    // 클래스 네임을 조건을 줘서 이름을 줄 수 있는 거: 리액트의 장점
                     <button key={item.label} 
                         className={index===activeIndex ? styles.activeDot:""}
                         onClick={()=>{

@@ -1,0 +1,438 @@
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&display=swap');
+
+// ==========================================
+// 1. 전체 페이지 및 배경 설정 (스크롤 Snap 포함)
+// ==========================================
+.page {
+    height: 100vh;
+    overflow-y: auto; // 스크롤바 허용
+    overflow-x: hidden;
+    position: relative;
+    
+    // [자석식 스크롤 snap 적용]
+    scroll-snap-type: y mandatory; 
+    scroll-behavior: smooth;
+
+    // 배경 고정 설정 (확장자 png 반영)
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), // 어두운 오버레이 강도를 0.65로 소폭 강화하여 콘텐츠 집중도 향상
+        url('/img/AboutBg.png'); 
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; 
+}
+
+// 공통 스크롤 구역 클래스 (모든 섹션이 브라우저 화면 크기를 꽉 채워 배치됨)
+.snapSection {
+    width: 100%;
+    height: 100vh;
+    scroll-snap-align: start; // 자석처럼 이 구역의 시작점에 스크롤이 고정됨
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+    // 섹션 자체가 화면에서 사라질 때의 기본 상태 (투명도 조절)
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1);
+    
+    // 활성화(화면에 들어왔을 때) 섹션 전체가 부드럽게 등장
+    &.active {
+        opacity: 1;
+        
+        // --- 1구역: HERO 텍스트 순차 등장 애니메이션 (복원) ---
+        // 섹션이 active 되면 하위 텍스트들이 순차적으로 아래에서 위로 올라옵니다.
+        .heroSub {
+            opacity: 1;
+            transform: translateY(0);
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+            transition-delay: 0.2s; // 첫 번째 줄
+        }
+        
+        .heroTitle {
+            opacity: 1;
+            transform: translateY(0);
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+            transition-delay: 0.5s; // 두 번째 줄 (약간의 시차)
+        }
+        
+        .heroDesc {
+            opacity: 1;
+            transform: translateY(0);
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
+            transition-delay: 0.8s; // 세 번째 줄 (더 늦게 등장)
+        }
+    }
+}
+
+// ==========================================
+// 2. 섹션별 상세 스타일 (SECTION 1: HERO)
+// ==========================================
+.hero {
+    text-align: center;
+    padding: 20px;
+}
+
+// 초기에는 모두 투명하고 아래에 배치 (섹션이 active 되면 애니메이션 작동)
+.heroSub, .heroTitle, .heroDesc {
+    opacity: 0;
+    transform: translateY(30px); // 아래로 30px 내려간 상태에서 대기
+    will-change: transform, opacity; // 브라우저 하드웨어 가속으로 애니메이션을 부드럽게
+}
+
+.heroSub {
+    font-family: 'Mona12', sans-serif;
+    font-size: 30px; // 이전 답변에서 수정 요청하신 큰 사이즈 유지
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+.heroTitle {
+    font-family: 'Bagel Fat One', system-ui;
+    font-size: 90px; // 이전 답변에서 수정 요청하신 큰 사이즈 유지
+    color: #ffe135; // 노란색
+    text-shadow:
+        4px 4px 0 #2c2c2c, // 두꺼운 검은색 테두리 효과
+        -1px -1px 0 #2c2c2c,
+        1px -1px 0 #2c2c2c,
+        -1px 1px 0 #2c2c2c;
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+.heroDesc {
+    font-family: 'Mona12', sans-serif;
+    font-size: 30px; // 이전 답변에서 수정 요청하신 큰 사이즈 유지
+    line-height: 1.8;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+// --- 2구역 & 3구역 콘텐츠 전용 감싸개 ---
+.guideContainer, .residentContainer {
+    width: 100%;
+    max-width: 900px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.sectionTitle {
+    font-family: 'Mona12', sans-serif;
+    font-size: 22px;
+    color: #1a3f5c;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+// ==========================================
+// 3. 섹션별 상세 스타일 (SECTION 2: 이용 안내)
+// ==========================================
+.guideBox {
+    background-color: rgba(255, 255, 255, 0.8); // 약간 더 투명하게 조정
+    backdrop-filter: blur(8px); // 배경 흐림 효과로 바닷속 느낌 연출
+    border: 3px solid #2c2c2c;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.guideGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.guideCard {
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    border-radius: 10px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: transform 0.2s ease;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.guideNumber {
+    display: block;
+    font-family: 'Bagel Fat One', system-ui;
+    font-size: 24px;
+    color: #ff6b35; // 주황색
+    margin-bottom: 8px;
+}
+
+.guideText {
+    font-family: 'Mona12', sans-serif;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #2c2c2c;
+}
+
+// ==========================================
+// 4. 섹션별 상세 스타일 (SECTION 3: 주민 명단 Grid)
+// ==========================================
+.residentBox {
+    background-color: #f5f1e6; // 아이보리색 종이 질감 느낌
+    border: 3px solid #2c2c2c;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+.residentSub {
+    font-family: 'Mona12', sans-serif;
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+    margin-top: -12px;
+    margin-bottom: 24px;
+}
+
+.residentGrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.residentCard {
+    position: relative;
+    background-color: #fff;
+    border: 2px solid #2c2c2c;
+    border-radius: 10px;
+    padding: 10px 8px 12px;
+    text-align: center;
+    cursor: pointer; // 클릭 가능하다는 표시
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        transform: translateY(-6px) scale(1.03); // 살짝 커지며 위로 올라감
+        box-shadow: 4px 6px 0 rgba(0, 0, 0, 0.3);
+    }
+}
+
+.residentNo {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    font-family: 'Mona12', sans-serif;
+    font-size: 9px;
+    color: #aaa;
+}
+
+.residentPhoto {
+    width: 100%;
+    aspect-ratio: 1 / 1; // 정사각형 유지
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0 8px;
+    background-color: #eee;
+    border-radius: 8px;
+    overflow: hidden;
+
+    img {
+        width: 85%;
+        image-rendering: pixelated; // 픽셀 아트 느낌 유지
+    }
+}
+
+.residentName {
+    font-family: 'Mona12', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2c2c2c;
+}
+
+// ==========================================
+// 5. 캐릭터 상세 모달 스타일
+// ==========================================
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); // 어두운 배경 오버레이
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; // 가장 위에 표시
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    animation: modalFadeIn 0.3s ease forwards;
+}
+
+@keyframes modalFadeIn {
+    to { opacity: 1; }
+}
+
+.modalContent {
+    background-color: #f5f1e6; // 주민 명단 박스와 같은 아이보리색
+    border: 4px solid #2c2c2c; // 두꺼운 테두리
+    border-radius: 20px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    animation: modalPopIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); // 톡 튀어나오는 애니메이션
+    will-change: transform, opacity;
+}
+
+@keyframes modalPopIn {
+    from {
+        opacity: 0;
+        transform: scale(0.7) translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.closeButton {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 36px;
+    color: #2c2c2c;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+
+    &:hover {
+        color: #ff6b35; // 주황색
+    }
+}
+
+.modalHeader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.modalPhoto {
+    width: 130px;
+    height: 130px;
+    border: 3px solid #2c2c2c;
+    border-radius: 50%;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+
+    img {
+        width: 85%;
+        image-rendering: pixelated; // 픽셀 아트 느낌 유지
+    }
+}
+
+.modalName {
+    font-family: 'Bagel Fat One', system-ui;
+    font-size: 40px;
+    color: #ffe135; // 노란색
+    text-shadow:
+        3px 3px 0 #2c2c2c,
+        -1px -1px 0 #2c2c2c,
+        1px -1px 0 #2c2c2c,
+        -1px 1px 0 #2c2c2c;
+    margin: 0 0 8px 0;
+}
+
+.modalStatus {
+    font-family: 'Mona12', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #555;
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin: 0 0 15px 0;
+}
+
+.modalCatch {
+    font-family: 'Jua', sans-serif; // 유쾌한 느낌을 위해 Jua 폰트 사용
+    font-size: 20px;
+    line-height: 1.4;
+    color: #1a3f5c; // 약간 어두운 파란색
+    background-color: #fff; // 흰색 배경
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 2px solid #2c2c2c;
+    margin: 0;
+    text-align: center;
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.modalBody {
+    text-align: center;
+}
+
+.modalDesc {
+    font-family: 'Mona12', sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #2c2c2c;
+    margin: 0;
+    word-break: keep-all; // 한글 단어 단위 줄바꿈
+}
+
+// ==========================================
+// 6. 반응형 디자인 (모바일 대응)
+// ==========================================
+@media (max-width: 1024px) {
+    .residentGrid {
+        grid-template-columns: repeat(4, 1fr); // 태블릿에선 4줄
+    }
+}
+
+@media (max-width: 768px) {
+    .heroTitle {
+        font-size: 48px;
+    }
+    
+    .heroSub, .heroDesc {
+        font-size: 18px;
+    }
+    
+    .heroDesc {
+        line-height: 1.6;
+    }
+
+    .guideGrid {
+        grid-template-columns: repeat(2, 1fr); // 모바일 가이드는 2줄
+    }
+
+    .residentGrid {
+        grid-template-columns: repeat(3, 1fr); // 모바일 주민은 3줄
+    }
+    
+    .modalContent {
+        padding: 25px;
+    }
+    
+    .modalName {
+        font-size: 30px;
+    }
+    
+    .modalCatch {
+        font-size: 17px;
+    }
+    
+    .modalDesc {
+        font-size: 15px;
+    }
+}

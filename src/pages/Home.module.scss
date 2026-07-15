@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chiron+GoRound+TC:wght@200..900&family=Do+Hyeon&family=Jua&family=Kirang+Haerang&display=swap');
+
 .home{
     position: relative;
     width: 100vw;
@@ -88,3 +89,79 @@
   }
 }
 
+.bubble {
+    position: fixed; // absolute → fixed로 변경 (화면 전체 기준)
+    width: 250px;
+    height: 250px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 50; // 헤더(보통 100)보다는 낮게, 다른 콘텐츠보다는 높게
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    // 넓게 돌아다니는 애니메이션으로 교체
+    animation: floatAround 18s ease-in-out infinite;
+
+    &:hover {
+        animation-play-state: paused;
+        transform: scale(1.15);
+    }
+
+    &:active {
+        transform: scale(0.95);
+    }
+
+    transition: transform 0.2s ease;
+}
+
+
+.bubbleImg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+
+// 화면 곳곳을 돌아다니는 좌표 (vw/vh 기준이라 화면 크기에 비례해서 움직임)
+@keyframes floatAround {
+    0% {
+        top: 20vh;
+        left: 10vw;
+    }
+    15% {
+        top: 60vh;
+        left: 25vw;
+    }
+    30% {
+        top: 75vh;
+        left: 60vw;
+    }
+    45% {
+        top: 30vh;
+        left: 80vw;
+    }
+    60% {
+        top: 15vh;
+        left: 50vw;
+    }
+    75% {
+        top: 65vh;
+        left: 15vw;
+    }
+    90% {
+        top: 40vh;
+        left: 70vw;
+    }
+    100% {
+        top: 20vh;
+        left: 10vw; // 처음 위치로 자연스럽게 복귀
+    }
+}
