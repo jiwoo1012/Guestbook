@@ -1,146 +1,211 @@
+// src/pages/Auth.module.scss
+@import url("https://cdn.jsdelivr.net/gh/MonadABXY/mona-font/web/mona.css");
+@import url('https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&display=swap');
+
 .auth {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
 
-    // 바닷속 느낌 그라데이션
-    background: linear-gradient(180deg, #4fc3e8 0%, #1a8fd1 50%, #0d5f9e 100%);
-    position: relative;
-    overflow: hidden;
+  // 배경 이미지 설정
+  background-image: url('/img/loginBG.png'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Jua', sans-serif;
+}
 
-    // 둥둥 떠다니는 거품 느낌 (가상요소로 원 몇 개)
-    &::before,
-    &::after {
-        content: '';
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.15);
-        animation: float 6s ease-in-out infinite;
-    }
+// 둥실둥실 떠오르는 비눗방울 배경 데코 (디자인에 맞게 더 투명하고 영롱하게 다듬음)
+.auth::before,
+.auth::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  // 비눗방울 특유의 무지갯빛 테두리 묘사
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: 
+    inset -3px -3px 8px rgba(255, 182, 193, 0.4),  // 핑크빛 광택
+    inset 3px 3px 8px rgba(173, 216, 230, 0.4),   // 하늘빛 광택
+    0 0 12px rgba(255, 255, 255, 0.3);
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
 
-    &::before {
-        width: 120px;
-        height: 120px;
-        top: 15%;
-        left: 10%;
-    }
+.auth::before {
+  width: 120px;
+  height: 120px;
+  top: 12%;
+  left: 6%;
+}
 
-    &::after {
-        width: 80px;
-        height: 80px;
-        bottom: 20%;
-        right: 12%;
-        animation-delay: 2s;
-    }
+.auth::after {
+  width: 70px;
+  height: 70px;
+  bottom: 18%;
+  right: 8%;
+  animation-delay: 2s;
 }
 
 @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-20px); }
+  0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+  50% { transform: translateY(-30px) scale(1.08) rotate(5deg); }
 }
 
 .card {
-    width: 100%;
-    max-width: 380px;
-    background-color: #ffe135; // 스폰지밥 노란색
-    border: 4px solid #2c2c2c; // 만화 느낌 두꺼운 테두리
-    border-radius: 16px;
-    padding: 36px 32px;
-    box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.25); // 카툰 느낌 그림자
-    text-align: center;
+  width: 100%;
+  max-width: 400px;
+  
+  // [컨셉 변경] 영롱한 물빛 투명 유리 보드 (Glassmorphism)
+  background-color: rgba(255, 255, 255, 0.12); 
+  // 뒤쪽 배경을 부드럽게 뭉개 가독성을 잡아주는 안개 유리 효과
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  
+  // [비눗방울 효과 추가] 카드 전체 테두리를 무지갯빛 그라데이션 광택처럼 연출
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    0 8px 32px 0 rgba(13, 95, 158, 0.25), // 바다 베이스 그림자
+    inset 0 0 20px rgba(255, 255, 255, 0.15), // 유리 안쪽 하이라이트
+    inset -2px -2px 10px rgba(255, 182, 193, 0.2), // 미세한 핑크빛 광채
+    inset 2px 2px 10px rgba(173, 216, 230, 0.2);  // 미세한 하늘빛 광채
+  
+  border-radius: 28px;
+  padding: 42px 34px;
+  text-align: center;
+  position: relative;
+  z-index: 5;
 
-    // 스폰지밥 몸통처럼 살짝 구멍 뚫린 느낌(선택사항, 과하면 지워도 됨)
-    background-image:
-        radial-gradient(rgba(255,255,255,0.4) 8%, transparent 9%),
-        radial-gradient(rgba(255,255,255,0.4) 8%, transparent 9%);
-    background-size: 30px 30px;
-    background-position: 0 0, 15px 15px;
+  p {
+    font-size: 15px;
+    color: #ffffff; // 가독성을 위해 흰색으로 변경
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4); // 투명 배경에서 잘 보이도록 섀도우 처리
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
 
-    p {
-        font-size: 14px;
-        color: #2c2c2c;
-        margin-bottom: 4px;
-    }
-
-    h1 {
-        font-size: 28px;
-        font-weight: 800;
-        color: #1a6fb0; // 바다 파란색 포인트
-        margin-bottom: 24px;
-        text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.5);
-    }
+  h1, h2 {
+    font-family: 'Mona12', sans-serif;
+    font-size: 38px;
+    color: #ffe135; 
+    margin: 0 0 28px 0;
+    // 나무색 테두리 대신 어두운 깊은 바다색(#122c42) 테두리로 교체하여 파란 배경에 찰떡같이 어울리게 연출
+    text-shadow:
+      2.5px 2.5px 0 #122c42,
+      -1px -1px 0 #122c42,
+      1px -1px 0 #122c42,
+      -1px 1px 0 #122c42;
+  }
 }
 
 .field {
+  display: block;
+  text-align: left;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff; // 인풋 타이틀 가독성 보호
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  margin-bottom: 20px;
+
+  input {
     display: block;
-    text-align: left;
-    font-size: 13px;
-    font-weight: 700;
-    color: #2c2c2c;
-    margin-bottom: 16px;
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px 16px;
+    // 인풋창도 반투명 물빛 유리처럼 디자인
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 14px;
+    font-size: 15px;
+    font-family: 'Jua', sans-serif;
+    background-color: rgba(255, 255, 255, 0.15); 
+    box-sizing: border-box;
+    color: #ffffff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    transition: all 0.25s ease;
 
-    input {
-        display: block;
-        width: 100%;
-        margin-top: 6px;
-        padding: 12px 14px;
-        border: 3px solid #2c2c2c;
-        border-radius: 10px;
-        font-size: 14px;
-        background-color: #fff;
-        transition: all 0.2s ease;
-
-        &::placeholder {
-            color: #999;
-            font-weight: 400;
-        }
-
-        &:focus {
-            outline: none;
-            border-color: #1a6fb0;
-            box-shadow: 3px 3px 0 rgba(26, 111, 176, 0.4);
-        }
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.6); // 플레이스홀더를 더 밝게
     }
+
+    &:focus {
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.25);
+      border-color: #ffe135; // 포커스 시 노란색으로 반짝임
+      box-shadow: 0 0 10px rgba(255, 225, 53, 0.5);
+    }
+  }
 }
 
 .submitBtn {
-    width: 100%;
-    padding: 14px;
-    margin-top: 8px;
-    margin-bottom: 16px;
-    background-color: #ff6b35; // 집게발 주황색 포인트
-    border: 3px solid #2c2c2c;
-    border-radius: 10px;
-    color: #fff;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.3);
-    transition: all 0.15s ease;
+  width: 100%;
+  padding: 16px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  
+  // 뚱이의 분홍빛 느낌 + 상큼한 비눗방울 색감을 반영한 투명 핫핑크 젤리 버튼 컨셉
+  background: linear-gradient(135deg, #ff8fab 0%, #ff6b8b 100%);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  color: #fff;
+  font-family: 'Jua', sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
 
-    &:hover {
-        background-color: #ff8555;
-    }
+  &:hover {
+    background: linear-gradient(135deg, #ffa4bc 0%, #ff7b99 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 139, 0.6);
+  }
 
-    &:active {
-        transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
-    }
+  &:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 10px rgba(255, 107, 139, 0.4);
+  }
+
+  &:disabled {
+    background: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.4);
+    border-color: rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.errorMsg {
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 14px;
+  background-color: rgba(224, 49, 49, 0.7); // 반투명 레드
+  border: 1.5px solid #ff6b6b;
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  padding: 10px;
+  margin: -5px 0 15px 0;
+  box-shadow: 0 4px 10px rgba(224, 49, 49, 0.2);
 }
 
 .card p:last-child {
-    font-size: 13px;
-    color: #2c2c2c;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
 
-    a {
-        color: #1a6fb0;
-        font-weight: 700;
-        margin-left: 4px;
+  a {
+    color: #ffe135; // 노란색으로 포인트를 주어 눈에 확 띄게 만듭니다.
+    font-weight: bold;
+    margin-left: 6px;
+    text-decoration: underline;
 
-        &:hover {
-            text-decoration: underline;
-        }
+    &:hover {
+      color: #ff8fab; // 호버 시 핑크색으로 세련되게 스위칭
     }
+  }
 }

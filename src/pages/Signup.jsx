@@ -1,3 +1,5 @@
+// src/pages/Signup.jsx
+
 import React, { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import styles from './Auth.module.scss'
@@ -43,25 +45,52 @@ const Signup = () => {
   return (
     <section className={styles.auth}>
       <form onSubmit={submitFun} className={styles.card}>
+        <p>함께 신나게 놀아볼까요? 🎉</p>
         <h2>회원 가입</h2>
+        
         <label className={styles.field}>
           닉네임
-          <input type='text' value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder='어떤 이름으로 불러드릴까요?' maxLength='20' required />
+          <input 
+            type='text' 
+            value={nickname} 
+            onChange={(e) => setNickname(e.target.value)} 
+            placeholder='어떤 이름으로 불러드릴까요?' 
+            maxLength='20' 
+            required 
+          />
         </label>
+        
         <label className={styles.field}>
-          이메일
-          <input type='email' value={email} onChange={(e) => setEmail(e.target.value)} placeholder='example@email.com' required />
+          이메일 주소
+          <input 
+            type='email' 
+            value={email} 
+            onChange={(e) => setEmail(e.target.value)} 
+            placeholder='example@email.com' 
+            required 
+          />
         </label>
+        
         <label className={styles.field}>
           비밀번호
-          <input type='password' value={password} onChange={(e) => setPassword(e.target.value)} placeholder='비밀번호는 6자 이상이어야 해요!' required />
+          <input 
+            type='password' 
+            value={password} 
+            onChange={(e) => setPassword(e.target.value)} 
+            placeholder='비밀번호는 6자 이상이어야 해요!' 
+            required 
+          />
         </label>
-        {error && <p>{error}</p>}
+        
+        {/* [수정] 촌스러운 텍스트 에러를 깔끔한 말풍선 에러카드로 감쌈 */}
+        {error && <div className={styles.errorMsg}>{error}</div>}
+        
         <button type='submit' className={styles.submitBtn} disabled={isSubmitting}>
-          {isSubmitting ? '가입 중...' : '비키니시티 주민 되기'}
+          {isSubmitting ? '가입 중...' : '비키니시티 주민 되기 🐬'}
         </button>
+        
         <p>
-          이미 비키니시티 주민이신가요? <Link to='/login'>바닷속으로 입장!</Link>
+          이미 비키니시티 주민이신가요? <Link to='/login'>로그인 하기</Link>
         </p>
       </form>
     </section>
